@@ -1,0 +1,134 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN h264_video_encoder_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 618000 618000 ) ;
+
+COMPONENTS 6 ;
+  - u_mb_ctrl h264_macroblock_ctrl + FIXED ( 51000 51000 ) N ;
+  - u_intra_pred intra_pred_4x4 + FIXED ( 227000 51000 ) N ;
+  - u_dct h264_dct_4x4 + FIXED ( 403000 51000 ) N ;
+  - u_quant h264_quantizer + FIXED ( 51000 315000 ) N ;
+  - u_cavlc h264_cavlc_enc + FIXED ( 227000 315000 ) N ;
+  - u_aux_tile_5 sky130_stdcell_tile + FIXED ( 403000 315000 ) N ;
+END COMPONENTS
+
+PINS 36 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 79666 21500 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 137000 21500 ) N ;
+  - mb_start + NET mb_start + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 194333 21500 ) N ;
+  - intra_mode + NET intra_mode + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 251666 21500 ) N ;
+  - qp + NET qp + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 309000 21500 ) N ;
+  - mb_busy + NET mb_busy + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 366333 21500 ) N ;
+  - mb_done + NET mb_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 423666 21500 ) N ;
+  - p00 + NET p00 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 481000 21500 ) N ;
+  - p01 + NET p01 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 538333 21500 ) N ;
+  - p02 + NET p02 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 79666 596500 ) N ;
+  - p03 + NET p03 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 137000 596500 ) N ;
+  - p10 + NET p10 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 194333 596500 ) N ;
+  - p11 + NET p11 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 251666 596500 ) N ;
+  - p12 + NET p12 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 309000 596500 ) N ;
+  - p13 + NET p13 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 366333 596500 ) N ;
+  - p20 + NET p20 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 423666 596500 ) N ;
+  - p21 + NET p21 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 481000 596500 ) N ;
+  - p22 + NET p22 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 538333 596500 ) N ;
+  - p23 + NET p23 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 79666 ) N ;
+  - p30 + NET p30 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 137000 ) N ;
+  - p31 + NET p31 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 194333 ) N ;
+  - p32 + NET p32 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 251666 ) N ;
+  - p33 + NET p33 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 309000 ) N ;
+  - top_a + NET top_a + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 366333 ) N ;
+  - top_b + NET top_b + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 423666 ) N ;
+  - top_c + NET top_c + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 481000 ) N ;
+  - top_d + NET top_d + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 538333 ) N ;
+  - left_i + NET left_i + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 79666 ) N ;
+  - left_j + NET left_j + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 137000 ) N ;
+  - left_k + NET left_k + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 194333 ) N ;
+  - left_l + NET left_l + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 251666 ) N ;
+  - cur_blk_idx + NET cur_blk_idx + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 309000 ) N ;
+  - stream_valid + NET stream_valid + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 366333 ) N ;
+  - stream_data + NET stream_data + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 423666 ) N ;
+  - stream_bits + NET stream_bits + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 481000 ) N ;
+  - block_done + NET block_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 596500 538333 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 592000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 584000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN

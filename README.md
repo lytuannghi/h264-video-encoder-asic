@@ -161,6 +161,41 @@ Output layout file is placed in `layout/gds/h264_video_encoder_top.gds` (360 um 
 
 ---
 
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/h264-video-encoder-asic/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/h264-video-encoder-asic/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **6 modules / 689 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/h264_video_encoder_top_schematic.svg`](schematic/h264_video_encoder_top_schematic.svg) & [`schematic/spice/h264_video_encoder_top_structural.spice`](schematic/spice/h264_video_encoder_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`36` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/h264_video_encoder_top.gds`](layout/gds/h264_video_encoder_top.gds) & [`layout/lef/h264_video_encoder_top.lef`](layout/lef/h264_video_encoder_top.lef) | **`618.00 um x 618.00 um`** (21,559 polygons, 43 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`36 / 36 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![h264_video_encoder_top Architecture Schematic](schematic/h264_video_encoder_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![h264_video_encoder_top Sky130 GDSII Layout](layout/preview/h264_video_encoder_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
+
+---
+
 ## License
 
 This project is licensed under the Apache License 2.0. See the LICENSE file for details.

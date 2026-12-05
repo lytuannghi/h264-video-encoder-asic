@@ -1,0 +1,323 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO h264_video_encoder_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 618.000 BY 618.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 78.166 19.000 81.166 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 135.500 19.000 138.500 24.000 ;
+    END
+  END rst_n
+  PIN mb_start
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 192.833 19.000 195.833 24.000 ;
+    END
+  END mb_start
+  PIN intra_mode
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 250.166 19.000 253.166 24.000 ;
+    END
+  END intra_mode
+  PIN qp
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 307.500 19.000 310.500 24.000 ;
+    END
+  END qp
+  PIN mb_busy
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 364.833 19.000 367.833 24.000 ;
+    END
+  END mb_busy
+  PIN mb_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 422.166 19.000 425.166 24.000 ;
+    END
+  END mb_done
+  PIN p00
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 479.500 19.000 482.500 24.000 ;
+    END
+  END p00
+  PIN p01
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 536.833 19.000 539.833 24.000 ;
+    END
+  END p01
+  PIN p02
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 78.166 594.000 81.166 599.000 ;
+    END
+  END p02
+  PIN p03
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 135.500 594.000 138.500 599.000 ;
+    END
+  END p03
+  PIN p10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 192.833 594.000 195.833 599.000 ;
+    END
+  END p10
+  PIN p11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 250.166 594.000 253.166 599.000 ;
+    END
+  END p11
+  PIN p12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 307.500 594.000 310.500 599.000 ;
+    END
+  END p12
+  PIN p13
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 364.833 594.000 367.833 599.000 ;
+    END
+  END p13
+  PIN p20
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 422.166 594.000 425.166 599.000 ;
+    END
+  END p20
+  PIN p21
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 479.500 594.000 482.500 599.000 ;
+    END
+  END p21
+  PIN p22
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 536.833 594.000 539.833 599.000 ;
+    END
+  END p22
+  PIN p23
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 78.166 24.000 81.166 ;
+    END
+  END p23
+  PIN p30
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 135.500 24.000 138.500 ;
+    END
+  END p30
+  PIN p31
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 192.833 24.000 195.833 ;
+    END
+  END p31
+  PIN p32
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 250.166 24.000 253.166 ;
+    END
+  END p32
+  PIN p33
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 307.500 24.000 310.500 ;
+    END
+  END p33
+  PIN top_a
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 364.833 24.000 367.833 ;
+    END
+  END top_a
+  PIN top_b
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 422.166 24.000 425.166 ;
+    END
+  END top_b
+  PIN top_c
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 479.500 24.000 482.500 ;
+    END
+  END top_c
+  PIN top_d
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 536.833 24.000 539.833 ;
+    END
+  END top_d
+  PIN left_i
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 78.166 599.000 81.166 ;
+    END
+  END left_i
+  PIN left_j
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 135.500 599.000 138.500 ;
+    END
+  END left_j
+  PIN left_k
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 192.833 599.000 195.833 ;
+    END
+  END left_k
+  PIN left_l
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 250.166 599.000 253.166 ;
+    END
+  END left_l
+  PIN cur_blk_idx
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 307.500 599.000 310.500 ;
+    END
+  END cur_blk_idx
+  PIN stream_valid
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 364.833 599.000 367.833 ;
+    END
+  END stream_valid
+  PIN stream_data
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 422.166 599.000 425.166 ;
+    END
+  END stream_data
+  PIN stream_bits
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 479.500 599.000 482.500 ;
+    END
+  END stream_bits
+  PIN block_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 594.000 536.833 599.000 539.833 ;
+    END
+  END block_done
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 592.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 592.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 592.000 592.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 592.000 592.000 ;
+  END
+END h264_video_encoder_top
+
+END LIBRARY
